@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mi día</title>
 <meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi día"><meta name="format-detection" content="telephone=no,date=no">
-<meta name="theme-color" content="#eef2f1" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0f1b1b" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#e9f0e4" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#121c15" media="(prefers-color-scheme:dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
 <style>
-:root{color-scheme:light dark;--bg:#eef2f1;--card:#fff;--ink:#17302f;--mut:#566b69;--line:#d3dddb;--acc:#0f6b62;--onacc:#fff;--per:#b8375a;--onper:#fff;--fer:#bfe3d3;--onfer:#0d3f38;--warn:#fdebc8;--onwarn:#573a00}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1b1b;--card:#182827;--ink:#e5efed;--mut:#9db2af;--line:#2d413f;--acc:#6fd0bf;--onacc:#06302b;--per:#e57795;--onper:#33000f;--fer:#265a4f;--onfer:#d9f5ea;--warn:#4a3a17;--onwarn:#fbe6b8}}
+:root{color-scheme:light dark;--bg:#e9f0e4;--card:#fbfdf9;--ink:#20352a;--mut:#56695c;--line:#cbd8c6;--acc:#35633f;--onacc:#fff;--per:#b9502f;--onper:#fff;--fer:#f1c9d6;--onfer:#5b1c36;--bloom:#a33a62;--onbloom:#fff;--leaf:#a9c4a0;--on:#d5e6cd;--onon:#1f4429;--sun:#e0a92e;--warn:#f8e7b4;--onwarn:#4d3900;--serif:ui-serif,"New York",Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--bg:#121c15;--card:#1c2a20;--ink:#e8f0e4;--mut:#a5b8a7;--line:#35483a;--acc:#9ccb9c;--onacc:#0f2a16;--per:#e58a68;--onper:#3a1204;--fer:#6b3850;--onfer:#ffdfe9;--bloom:#f09bb9;--onbloom:#470d27;--leaf:#4c6c50;--on:#31503a;--onon:#dcefd9;--sun:#eec35c;--warn:#4a3d16;--onwarn:#faeabb}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif}
 main{max-width:560px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
-h1{font-size:28px;line-height:1.15;margin:0 0 16px;text-wrap:balance}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 6px}
+h1,h2{font-family:var(--serif);font-weight:600}h1{font-size:31px;line-height:1.12;margin:0;text-wrap:balance}h2{font-size:21px;line-height:1.25;margin:0 0 10px;text-wrap:balance}.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px;min-height:84px}.top svg{flex:none;width:92px;height:84px}.top p{margin:6px 0 0}.bed{display:block;width:100%;margin-top:4px}h3{font-size:15px;margin:16px 0 6px}
 p{margin:0 0 10px}.mut{color:var(--mut);font-size:14px}
 .card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
 .note{background:var(--warn);color:var(--onwarn);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}
@@ -21,28 +21,28 @@ button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:12p
 input,select{background:var(--bg);width:100%;font-size:16px;color:var(--ink)}input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}button{touch-action:manipulation}button{cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pri{background:var(--acc);color:var(--onacc);border-color:transparent;font-weight:650}
-.on{background:var(--fer);color:var(--onfer);border-color:transparent;font-weight:650}
+.on{background:var(--on);color:var(--onon);border-color:transparent;font-weight:650}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.g{flex:1;min-width:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:14px;color:var(--mut)}
 .item{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);min-height:52px;padding:4px 0}
 .item:first-of-type{border-top:0}.item .g{flex:1;min-width:0;overflow-wrap:anywhere}
 .chk{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;padding:6px 0}
-.chk i{flex:none;width:26px;height:26px;border:2px solid var(--mut);border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:800}
-.chk[aria-pressed=true] i{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.chk i{flex:none;width:30px;height:30px;border:2px solid var(--leaf);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800}
+.chk[aria-pressed=true] i{border-color:transparent}.chk i svg{width:34px;height:34px;display:block}
 .chk[aria-pressed=true] .t{text-decoration:line-through;color:var(--mut)}
 .x{border:0;padding:8px;min-width:44px;color:var(--mut)}
 .who{font-size:13px;min-height:44px;padding:4px 10px}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
-nav button{border:0;padding:4px 2px;font-size:13px;min-height:50px}nav b{display:block;font-size:19px;line-height:1.3}
+nav button{border:0;padding:4px 2px;font-size:13px;min-height:50px}nav b{display:block;height:27px}nav b svg{width:25px;height:25px}
 nav [aria-current]{color:var(--acc);font-weight:750;background:var(--bg)}
 .ring{display:block;width:min(300px,100%);margin:auto}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .cal span{font-size:13px;color:var(--mut)}
 .cal button{padding:0;aspect-ratio:1;min-height:0;border:2px solid transparent;position:relative;font-variant-numeric:tabular-nums}
 .cal .period{background:var(--per);color:var(--onper)}.cal .pred{border:2px dashed var(--per)}
-.cal .fert{background:var(--fer);color:var(--onfer)}.cal .peak{background:var(--acc);color:var(--onacc);font-weight:800}
-.cal .pos{border:2px dotted var(--acc)}.cal .sel{outline:3px solid var(--ink);outline-offset:1px}.cal .tod{text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.cal .fert{background:var(--fer);color:var(--onfer)}.cal .peak{background:var(--bloom);color:var(--onbloom);font-weight:800}
+.cal .pos{border:2px dotted var(--bloom)}.cal .sel{outline:3px solid var(--ink);outline-offset:1px}.cal .tod{text-decoration:underline;text-underline-offset:3px;font-weight:800}
 .cal em{position:absolute;right:3px;top:0;font-style:normal;font-size:10px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:12px}.leg i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:5px}
 </style>
@@ -106,11 +106,22 @@ function status(){const t=today(),c=cyc(t),k=kind(t);
  if(t<c.ov)return[`Faltan ${c.ov-5-t} ${c.ov-5-t==1?'día':'días'} para tu ventana fértil`,`Sería del ${fmt(c.ov-5)} al ${fmt(c.ov)}.`];
  if(k==='pos')return['Hoy todavía podrías ser fértil','Tus ciclos varían un poco, así que la ovulación pudo retrasarse. Una prueba LH ayuda a confirmarlo.'];
  return['Ya pasó la ventana fértil estimada',`Tu próximo periodo se espera alrededor del ${fmt(c.nx)}. Una prueba de embarazo es más confiable a partir de ese día.`]}
-function ring(){const t=today(),c=cyc(t);if(!c||S.pause)return'';const L=Math.max(c.nx-c.a,c.day);let o='';
- for(let i=0;i<L;i++){const n=c.a+i,k=kind(n),g=i/L*2*Math.PI-Math.PI/2,x=150+118*Math.cos(g),y=150+118*Math.sin(g),
- r=n===t?13:k==='peak'?10:8,f={period:'var(--per)',pred:'var(--per)',peak:'var(--acc)',fert:'var(--fer)'}[k]||'var(--line)';
- o+=`<circle cx="${x}" cy="${y}" r="${Math.min(r,n===t?13:350/L)}" fill="${f}" ${n===t?'stroke="var(--ink)" stroke-width="3"':''}/>`}
- return`<svg class="ring" viewBox="0 0 300 300" role="img" aria-label="Día ${c.day} del ciclo">${o}<text x="150" y="132" text-anchor="middle" font-size="16" fill="var(--mut)">Día del ciclo</text><text x="150" y="184" text-anchor="middle" font-size="56" font-weight="750" fill="var(--ink)">${c.day}</text></svg>`}
+const petal=(w,h)=>`M0 0C${w} ${-h*.3} ${w} ${-h*.75} 0 ${-h}C${-w} ${-h*.75} ${-w} ${-h*.3} 0 0Z`;
+const flower=(x,y,z,c)=>`<g transform="translate(${x} ${y}) scale(${z})">${[0,72,144,216,288].map(g=>`<path d="${petal(7,12)}" transform="rotate(${g})" fill="${c}"/>`).join('')}<circle r="3.6" fill="var(--sun)"/></g>`;
+// Corona: cada hoja es un día del ciclo; los días fértiles florecen.
+function ring(){const t=today(),c=cyc(t);if(!c||S.pause)return'';const L=Math.max(c.nx-c.a,c.day),z=Math.min(1,28/L);let o='',top='';
+ for(let i=0;i<L;i++){const n=c.a+i,k=kind(n),now=n===t,at=`transform="rotate(${i/L*360}) translate(0 -88)"`,st=now?'stroke="var(--ink)" stroke-width="3"':'';
+ const f=k==='period'||k==='pred'?`<g ${at}><path d="M0 0V-14" stroke="var(--leaf)" stroke-width="2"/><circle cy="-19" r="${9*z}" fill="var(--per)" ${st}/></g>`:`<path ${at} d="${k==='peak'?petal(17*z,56):k==='fert'?petal(15*z,44):petal(11*z,28)}" fill="${k==='peak'?'var(--bloom)':k==='fert'?'var(--fer)':'var(--leaf)'}" ${st}/>`;
+ if(now)top=f;else o+=f}
+ return`<svg class="ring" viewBox="-150 -150 300 300" role="img" aria-label="Día ${c.day} del ciclo"><circle r="88" fill="none" stroke="var(--leaf)" stroke-width="3"/>${o}${top}<text y="-24" text-anchor="middle" font-size="15" fill="var(--mut)">Día del ciclo</text><text y="32" text-anchor="middle" font-size="60" style="font-family:var(--serif)" fill="var(--ink)">${c.day}</text></svg>`}
+// Jardín del día: un brote por pendiente, una flor por cada cosa hecha.
+function bed(done,n){const w=320/n,C=['var(--bloom)','var(--per)','var(--fer)'];let o='';for(let i=0;i<n;i++){const x=w*(i+.5),h=34+[12,0,20,7][i%4],ok=i<done;
+ o+=ok?`<path d="M${x} 82V${82-h}" stroke="var(--acc)" stroke-width="2.5"/><path d="${petal(5,15)}" transform="translate(${x} 72) rotate(${i%2?50:-50})" fill="var(--acc)"/>${flower(x,82-h,Math.min(1.1,w/24),C[i%3])}`:`<path d="M${x} 82V68" stroke="var(--leaf)" stroke-width="2.5"/><path d="${petal(5,12)}" transform="translate(${x} 70) rotate(-48)" fill="var(--leaf)"/><path d="${petal(5,12)}" transform="translate(${x} 70) rotate(48)" fill="var(--leaf)"/>`}
+ return`<svg class="bed" viewBox="0 0 320 86" aria-hidden="true">${o}<path d="M2 83H318" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round"/></svg>`}
+const sprig=`<svg viewBox="0 0 92 84" aria-hidden="true"><path d="M8 82C30 74 52 54 66 20" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/>${[[24,75,-35],[36,67,80],[43,60,-25],[53,48,85],[57,40,-30]].map(p=>`<path d="${petal(9,24)}" transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})" fill="var(--leaf)"/>`).join('')}${flower(67,18,1.35,'var(--bloom)')}</svg>`;
+const head=(t,sub='')=>`<header class="top"><div><h1>${t}</h1>${sub?`<p class="mut">${sub}</p>`:''}</div>${sprig}</header>`;
+const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const NAV=[['hoy','Hoy','<circle cx="12" cy="9" r="2"/><path d="M12 7c-3-5 3-5 0 0M14 9c5-3 5 3 0 0M12 11c3 5-3 5 0 0M10 9c-5 3-5-3 0 0M12 14v8M12 20c3 0 5-1 6-4"/>'],['ciclo','Ciclo','<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/><path d="M12 18c-3-2-2-4 0-5 2 1 3 3 0 5z"/>'],['ex','Bienestar','<path d="M5 19C4 9 10 4 20 4c0 10-5 16-15 15zM5 19l8-8"/>'],['casa','Casa','<path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5"/>'],['aj','Ajustes','<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>']];
 
 /* ---------- Medicamentos ---------- */
 function medOn(m,n){if(m.mode==='daily')return true;if(m.mode==='week')return m.days.includes(dow(n));
@@ -118,13 +129,15 @@ function medOn(m,n){if(m.mode==='daily')return true;if(m.mode==='week')return m.
 const medRule=m=>m.mode==='daily'?'Todos los días':m.mode==='week'?ORD.filter(d=>m.days.includes(d)).map(d=>DN[d].slice(0,3)).join(', '):`Días ${m.from} a ${m.to} del ciclo`;
 
 /* ---------- Vistas ---------- */
-const chk=(a,k,on,t,sub='')=>`<button class="chk" data-a="${a}" data-k="${k}" aria-pressed="${!!on}"><i>${on?'✓':''}</i><span><span class="t">${esc(t)}</span>${sub?`<br><span class="mut">${esc(sub)}</span>`:''}</span></button>`;
+const chk=(a,k,on,t,sub='')=>`<button class="chk" data-a="${a}" data-k="${k}" aria-pressed="${!!on}"><i>${on?`<svg viewBox="-14 -14 28 28" aria-hidden="true">${flower(0,0,1,'var(--bloom)')}</svg>`:''}</i><span><span class="t">${esc(t)}</span>${sub?`<br><span class="mut">${esc(sub)}</span>`:''}</span></button>`;
 const isDone=(k,d=str(today()))=>S.done[d]?.[k];
 function vHoy(){const t=today(),d=str(t),s=status(),k=kind(t),ms=S.meds.filter(m=>medOn(m,t)).sort((a,b)=>a.time.localeCompare(b.time)),low=S.low[d],e=S.ex[dow(t)],h=[...S.daily,...S.zones[dow(t)]];
  const few=S.meds.filter(m=>m.stock!==''&&m.stock<=7),hold=S.pause&&S.meds.some(m=>m.mode==='cycle');
- return`<h1>${fmt(t,{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}</h1>
+ const all=[...ms.map(m=>S.taken[d]?.[m.id]),isDone('am'),isDone('pm'),...h.map(x=>isDone(x.id))],nd=all.filter(Boolean).length,hr=new Date().getHours(),hi=hr<5||hr>=19?'Buenas noches':hr<12?'Buenos días':'Buenas tardes';
+ return`${head(hi+(S.name?', '+esc(S.name):''),fmt(t,{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}
  <section class="card">${ring()}<h2 style="font-size:22px;margin-top:12px">${s[0]}</h2><p>${s[1]}</p>
  ${!S.pause&&['peak','fert','pos'].includes(k)?`<div class="row"><button data-a="rel" class="${S.log[d]?.rel?'on':''}" aria-pressed="${!!S.log[d]?.rel}">${S.log[d]?.rel?'✓ Registrado':'Tuvimos relaciones'}</button><button data-a="share">Avisar a mi pareja</button></div>`:''}</section>
+ <section class="card"><h2>Tu jardín de hoy</h2><p class="mut" style="margin:0">${nd===0?'Cada cosa que hagas hará crecer una flor.':nd===all.length?'Todo tu jardín floreció.':nd===1?'Ya floreció 1 planta.':`Ya florecieron ${nd} plantas.`}</p>${bed(nd,all.length)}</section>
  ${few.map(m=>`<div class="note">Quedan ${m.stock} tomas de ${esc(m.name)}.</div>`).join('')}
  ${hold?'<div class="note">Los medicamentos por día del ciclo están en pausa. Confirma con tu médico si debes seguir tomándolos.</div>':''}
  <section class="card"><h2>Medicamentos y suplementos</h2>${ms.map(m=>chk('take',m.id,S.taken[d]?.[m.id],m.time+' · '+m.name,m.dose)).join('')||'<p class="mut">Nada para hoy. Puedes agregarlos en Ajustes.</p>'}</section>
@@ -137,9 +150,9 @@ function vCiclo(){const [y,mo]=month.split('-').map(Number),f=num(month+'-01'),l
  const L=S.log[str(sel)]||{},fut=sel>t,cs=cyc(sel);
  const sy=['Cólicos','Dolor de cabeza','Cansancio','Sensibilidad','Moco tipo clara de huevo'],md=['Bien','Tranquila','Sensible','Irritable'],fl=['Ligero','Medio','Abundante'];
  const bt=(g,v)=>{const on=g==='sy'?L.sy?.includes(v):L[g]===v;return`<button data-a="log" data-g="${g}" data-k="${v}" class="${on?'on':''}" aria-pressed="${!!on}">${{pos:'Positiva',neg:'Negativa'}[v]||v}</button>`};
- return`<h1>Mi ciclo</h1><section class="card"><div class="row"><button data-a="mon" data-k="-1" aria-label="Mes anterior">‹</button><h2 class="g" style="text-align:center;margin:0">${fmt(f,{month:'long',year:'numeric'})}</h2><button data-a="mon" data-k="1" aria-label="Mes siguiente">›</button></div>
+ return`${head("Mi ciclo")}<section class="card"><div class="row"><button data-a="mon" data-k="-1" aria-label="Mes anterior">‹</button><h2 class="g" style="text-align:center;margin:0">${fmt(f,{month:'long',year:'numeric'})}</h2><button data-a="mon" data-k="1" aria-label="Mes siguiente">›</button></div>
  <div class="cal" style="margin-top:10px">${['L','M','M','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}${c}</div>
- <div class="leg"><span><i style="background:var(--acc)"></i>Más fértiles</span><span><i style="background:var(--fer)"></i>Fértiles</span>${q.min!==q.max?'<span><i style="border:2px dotted var(--acc)"></i>Posibles</span>':''}<span><i style="background:var(--per)"></i>Periodo</span><span><i style="border:2px dashed var(--per)"></i>Periodo estimado</span><span>♥︎ Relaciones</span></div></section>
+ <div class="leg"><span><i style="background:var(--bloom)"></i>Más fértiles</span><span><i style="background:var(--fer)"></i>Fértiles</span>${q.min!==q.max?'<span><i style="border:2px dotted var(--bloom)"></i>Posibles</span>':''}<span><i style="background:var(--per)"></i>Periodo</span><span><i style="border:2px dashed var(--per)"></i>Periodo estimado</span><span>♥︎ Relaciones</span></div></section>
  <section class="card"><h2>${fmt(sel,{weekday:'long',day:'numeric',month:'long'})}</h2><p class="mut">${[cs&&!S.pause?'Día '+cs.day+' del ciclo':'',KN[kind(sel)]].filter(Boolean).join(' · ')}</p>
  ${fut?'<p>Podrás registrar este día cuando llegue.</p>':`<div class="row"><button data-a="pstart">Empezó mi periodo</button><button data-a="pend">Terminó mi periodo</button></div>
  <h3>Relaciones</h3><div class="row"><button data-a="log" data-g="rel" data-k="1" class="${L.rel?'on':''}" aria-pressed="${!!L.rel}">♥︎ Tuvimos relaciones</button></div>
@@ -148,27 +161,28 @@ function vCiclo(){const [y,mo]=month.split('-').map(Number),f=num(month+'-01'),l
  <h3>Flujo</h3><div class="row">${fl.map(v=>bt('fl',v)).join('')}</div><h3>Ánimo</h3><div class="row">${md.map(v=>bt('md',v)).join('')}</div><h3>Síntomas</h3><div class="row">${sy.map(v=>bt('sy',v)).join('')}</div>`}</section>
  <section class="card"><h2>Mis periodos</h2><p class="mut">${q.l.length?`Ciclo promedio: ${q.avg} días (de ${q.min} a ${q.max}).`:`Aún uso un ciclo de ${S.cyc} días. Se ajustará con tus registros.`}</p>${[...S.periods].sort((a,b)=>b.s.localeCompare(a.s)).map(p=>`<div class="item"><span class="g">${fmt(num(p.s))}${p.e?' al '+fmt(num(p.e)):''}</span><button class="x" data-a="pdel" data-k="${p.s}" aria-label="Borrar periodo del ${fmt(num(p.s))}">✕</button></div>`).join('')}</section>
  <section class="card"><h2>Para tomar en cuenta</h2><p>Las fechas son estimaciones: la ovulación puede moverse por estrés, enfermedad o ciclos irregulares. Las pruebas LH ayudan a ubicarla mejor.</p><p>Antes de buscar embarazo, conviene revisar con su médico el ácido fólico y todos los medicamentos actuales.</p><p style="margin:0">Suele recomendarse consulta después de 12 meses de intentarlo, o de 6 meses si ella tiene 35 años o más. Si los ciclos son muy irregulares, conviene ir antes.</p></section>`}
-function vEx(){return`<h1>Mi semana de bienestar</h1><div class="row" style="margin-bottom:14px"><button data-a="editex" class="${editEx?'pri':''}">${editEx?'Listo':'Editar rutina'}</button></div>
+function vEx(){return`${head("Mi semana de bienestar")}<div class="row" style="margin-bottom:14px"><button data-a="editex" class="${editEx?'pri':''}">${editEx?'Listo':'Editar rutina'}</button></div>
  ${ORD.map(d=>`<section class="card"><h2>${DN[d]}${d===dow(today())?' · hoy':''}</h2>${editEx?`<div class="two"><label>Mañana<input data-c="ex" data-k="${d}" data-g="0" value="${esc(S.ex[d][0])}"></label><label>Noche<input data-c="ex" data-k="${d}" data-g="1" value="${esc(S.ex[d][1])}"></label></div>`:`<div class="two"><div><span class="mut">Mañana</span><br>${esc(S.ex[d][0])}</div><div><span class="mut">Noche</span><br>${esc(S.ex[d][1])}</div></div>`}</section>`).join('')}`}
 const listEd=(g,a)=>a.map(x=>`<div class="item"><span class="g">${esc(x.t)}</span><button class="who" data-a="who" data-g="${g}" data-k="${x.id}" aria-label="Cambiar responsable de ${esc(x.t)}: ${x.w}">${x.w}</button><button class="x" data-a="del" data-g="${g}" data-k="${x.id}" aria-label="Borrar ${esc(x.t)}">✕</button></div>`).join('')+`<form class="row" data-f="${g}" style="margin-top:8px"><input class="g" name="t" required maxlength="80" aria-label="Nueva actividad" placeholder="Nueva actividad"><button>Agregar</button></form>`;
-function vCasa(){const mk=str(today()).slice(0,7);return`<h1>Mi casa</h1>
+function vCasa(){const mk=str(today()).slice(0,7);return`${head("Mi casa")}
  <section class="card"><h2>Todos los días</h2>${listEd('daily',S.daily)}</section>
  <section class="card"><h2>Por día de la semana</h2><select data-c="hday" aria-label="Día">${ORD.map(d=>`<option value="${d}" ${d===hday?'selected':''}>${DN[d]}</option>`).join('')}</select><div style="height:8px"></div>${listEd('zones',S.zones[hday])}<label style="margin-top:12px">Menú del ${DN[hday].toLowerCase()}<input data-c="menu" value="${esc(S.menu[hday])}"></label></section>
  <section class="card"><h2>Una vez al mes</h2>${S.monthly.map(x=>`<div class="item"><span class="g">${chk('mdone',x.id,isDone(x.id,mk),x.t,x.w)}</span><button class="x" data-a="del" data-g="monthly" data-k="${x.id}" aria-label="Borrar ${esc(x.t)}">✕</button></div>`).join('')}<form class="row" data-f="monthly"><input class="g" name="t" required maxlength="80" aria-label="Nueva actividad mensual" placeholder="Nueva actividad"><button>Agregar</button></form></section>
  <section class="card"><h2>Lista del súper</h2>${S.shop.map(x=>`<div class="item"><span class="g">${chk('shop',x.id,x.d,x.t)}</span><button class="x" data-a="del" data-g="shop" data-k="${x.id}" aria-label="Borrar ${esc(x.t)}">✕</button></div>`).join('')}<form class="row" data-f="shop"><input class="g" name="t" required maxlength="80" aria-label="Producto" placeholder="Producto"><button>Agregar</button></form></section>`}
-function vAj(){return`<h1>Ajustes</h1><section class="card"><h2>Medicamentos y suplementos</h2>${S.meds.map(m=>`<div class="item"><span class="g"><b>${esc(m.name)}</b><br><span class="mut">${esc(m.time)} · ${medRule(m)}${m.stock!==''?' · quedan '+m.stock:''}</span></span>${m.stock!==''?`<button class="who" data-a="refill" data-k="${m.id}">+30</button>`:''}<button class="x" data-a="del" data-g="meds" data-k="${m.id}" aria-label="Borrar ${esc(m.name)}">✕</button></div>`).join('')}
+function vAj(){return`${head("Ajustes")}<section class="card"><h2>Medicamentos y suplementos</h2>${S.meds.map(m=>`<div class="item"><span class="g"><b>${esc(m.name)}</b><br><span class="mut">${esc(m.time)} · ${medRule(m)}${m.stock!==''?' · quedan '+m.stock:''}</span></span>${m.stock!==''?`<button class="who" data-a="refill" data-k="${m.id}">+30</button>`:''}<button class="x" data-a="del" data-g="meds" data-k="${m.id}" aria-label="Borrar ${esc(m.name)}">✕</button></div>`).join('')}
  <form data-f="med"><h3>Agregar</h3><label>Nombre<input name="name" required maxlength="60"></label><label>Dosis indicada por su médico<input name="dose" maxlength="60"></label><div class="two"><label>Hora<input type="time" name="time" value="09:00" required></label><label>Tomas que quedan (opcional)<input type="number" name="stock" min="0"></label></div>
  <label>Frecuencia<select name="mode" data-c="mode"><option value="daily">Todos los días</option><option value="week">Ciertos días de la semana</option><option value="cycle">Ciertos días del ciclo</option></select></label>
  <div id="mw" hidden class="row" style="margin-top:8px">${ORD.map(d=>`<label class="row" style="min-height:44px;gap:4px"><input type="checkbox" name="d" value="${d}" style="width:20px;min-height:20px">${DN[d].slice(0,3)}</label>`).join('')}</div>
  <div id="mc" hidden class="two"><label>Del día<input type="number" name="from" min="1" max="60" value="1"></label><label>Al día<input type="number" name="to" min="1" max="60" value="5"></label></div><button class="pri" style="margin-top:12px">Guardar</button></form></section>
  <section class="card"><h2>Recordatorios en el calendario</h2><p>Descarga un archivo y ábrelo en el celular para añadir las alarmas de medicamentos y los días fértiles de los próximos 60 días.</p><label class="row" style="color:inherit;margin-bottom:10px"><input id="disc" type="checkbox" checked style="width:22px;min-height:22px"><span class="g">Usar títulos discretos</span></label><button class="pri" data-a="ics">Descargar recordatorios</button></section>
+ <section class="card"><h2>Tu nombre</h2><input data-c="name" maxlength="30" aria-label="Tu nombre" value="${esc(S.name)}"><p class="mut" style="margin:8px 0 0">Aparece en el saludo y se guarda solo en este dispositivo.</p></section>
  <section class="card"><h2>Mi ciclo</h2><div class="two"><label>Ciclo habitual (días)<input data-c="cyc" type="number" min="18" max="60" value="${S.cyc}"></label><label>Periodo (días)<input data-c="per" type="number" min="1" max="12" value="${S.per}"></label></div><button data-a="pause" class="${S.pause?'on':''}" aria-pressed="${S.pause}" style="margin-top:12px">${S.pause?'Reactivar predicciones':'Pausar predicciones'}</button><p class="mut" style="margin:8px 0 0">Útil si hay embarazo o si quieres descansar del seguimiento.</p></section>
  <section class="card"><h2>Mis datos</h2><p>Todo se guarda solo en este dispositivo. El respaldo contiene información íntima: guárdalo en un lugar privado.</p><div class="row"><button data-a="backup">Descargar respaldo</button><button data-a="restore">Restaurar respaldo</button><button data-a="reset">Borrar todo</button></div><input type="file" id="file" data-c="file" accept=".json,application/json" hidden></section>`}
-function vStart(){return`<h1>Hola. Vamos a preparar tu día</h1>${IOS&&!INST?'<div class="note"><b>Primero instala la app.</b> En Safari toca Compartir, luego «Agregar a inicio», y ábrela desde el nuevo ícono. Lo que registres aquí en Safari no pasará a la app instalada.</div>':''}<section class="card"><form data-f="start"><label>¿Cuándo empezó tu último periodo?<input type="date" name="s" required max="${str(today())}"></label><div class="two" style="margin-top:10px"><label>Ciclo habitual (días)<input type="number" name="cyc" min="18" max="60" value="28" required></label><label>Duración del periodo<input type="number" name="per" min="1" max="12" value="5" required></label></div><button class="pri" style="margin-top:14px;width:100%">Empezar</button></form></section><button data-a="demo" style="width:100%">Ver con datos de ejemplo</button><p class="mut" style="margin-top:14px">Tus datos se guardan solo en este dispositivo.</p>`}
+function vStart(){return`${head("Hola. Vamos a preparar tu día")}${IOS&&!INST?'<div class="note"><b>Primero instala la app.</b> En Safari toca Compartir, luego «Agregar a inicio», y ábrela desde el nuevo ícono. Lo que registres aquí en Safari no pasará a la app instalada.</div>':''}<section class="card"><form data-f="start"><label style="margin-bottom:10px">¿Cómo te llamas? (opcional)<input name="name" maxlength="30" autocomplete="given-name"></label><label>¿Cuándo empezó tu último periodo?<input type="date" name="s" required max="${str(today())}"></label><div class="two" style="margin-top:10px"><label>Ciclo habitual (días)<input type="number" name="cyc" min="18" max="60" value="28" required></label><label>Duración del periodo<input type="number" name="per" min="1" max="12" value="5" required></label></div><button class="pri" style="margin-top:14px;width:100%">Empezar</button></form></section><button data-a="demo" style="width:100%">Ver con datos de ejemplo</button><p class="mut" style="margin-top:14px">Tus datos se guardan solo en este dispositivo.</p>`}
 function render(){const m=document.getElementById('m'),n=document.getElementById('n');
  if(!S){m.innerHTML=vStart();n.parentNode.hidden=true;return}n.parentNode.hidden=false;
  m.innerHTML=(S.demo?'<div class="note row"><span class="g">Estás viendo datos de ejemplo.</span><button data-a="own">Usar mis datos</button></div>':'')+(msg?`<div class="note" role="status">${esc(msg)}</div>`:'')+{hoy:vHoy,ciclo:vCiclo,ex:vEx,casa:vCasa,aj:vAj}[tab]();
- n.innerHTML=[['hoy','☀︎','Hoy'],['ciclo','◐','Ciclo'],['ex','♡','Bienestar'],['casa','⌂','Casa'],['aj','⚙︎','Ajustes']].map(x=>`<button data-a="tab" data-k="${x[0]}" ${tab===x[0]?'aria-current="page"':''}><b aria-hidden="true">${x[1]}</b>${x[2]}</button>`).join('')}
+ n.innerHTML=NAV.map(x=>`<button data-a="tab" data-k="${x[0]}" ${tab===x[0]?'aria-current="page"':''}><b aria-hidden="true">${ic(x[2])}</b>${x[1]}</button>`).join('')}
 
 /* ---------- Archivos ---------- */
 async function dl(name,type,txt){
@@ -208,13 +222,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
 document.addEventListener('change',async e=>{const x=e.target,c=x.dataset.c;if(!c)return;const v=x.value;
  if(c==='mode'){mw.hidden=v!=='week';mc.hidden=v!=='cycle';return}
  if(c==='hday'){hday=+v;return render()}
- if(c==='ex')S.ex[x.dataset.k][x.dataset.g]=v;if(c==='menu')S.menu[hday]=v;
+ if(c==='ex')S.ex[x.dataset.k][x.dataset.g]=v;if(c==='name')S.name=v.trim();if(c==='menu')S.menu[hday]=v;
  if(c==='temp')(S.log[str(sel)]=S.log[str(sel)]||{}).temp=v;
  if(c==='cyc'||c==='per'){if(!x.checkValidity()||!v)return x.reportValidity();S[c]=+v}
  if(c==='file'){try{const j=JSON.parse(await x.files[0].text());if(!Array.isArray(j.periods)||!Array.isArray(j.meds)||!j.log||!Array.isArray(j.zones))throw 0;if(confirm('El respaldo reemplazará los datos actuales. ¿Continuar?')){S=j;msg='Respaldo restaurado.'}}catch(_){msg='Ese archivo no es un respaldo válido.'}save();return render()}
  save()});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,g=f.dataset.f,d=new FormData(f);msg='';
- if(g==='start'){S=base();S.cyc=+d.get('cyc');S.per=+d.get('per');S.periods=[{s:d.get('s'),e:null}]}
+ if(g==='start'){S=base();S.name=d.get('name').trim();S.cyc=+d.get('cyc');S.per=+d.get('per');S.periods=[{s:d.get('s'),e:null}]}
  else if(g==='med'){const days=d.getAll('d').map(Number),mode=d.get('mode'),from=+d.get('from'),to=+d.get('to');
   if(mode==='week'&&!days.length)return alert('Elige al menos un día.');if(mode==='cycle'&&(!from||to<from))return alert('Revisa los días del ciclo.');
   S.meds.push({id:id(),name:d.get('name').trim(),dose:d.get('dose').trim(),time:d.get('time'),mode,days,from,to,stock:d.get('stock')===''?'':+d.get('stock')})}
