@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi día</title>
+<meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi día"><meta name="format-detection" content="telephone=no,date=no">
+<meta name="theme-color" content="#eef2f1" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0f1b1b" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<style>
+:root{color-scheme:light dark;--bg:#eef2f1;--card:#fff;--ink:#17302f;--mut:#566b69;--line:#d3dddb;--acc:#0f6b62;--onacc:#fff;--per:#b8375a;--onper:#fff;--fer:#bfe3d3;--onfer:#0d3f38;--warn:#fdebc8;--onwarn:#573a00}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1b1b;--card:#182827;--ink:#e5efed;--mut:#9db2af;--line:#2d413f;--acc:#6fd0bf;--onacc:#06302b;--per:#e57795;--onper:#33000f;--fer:#265a4f;--onfer:#d9f5ea;--warn:#4a3a17;--onwarn:#fbe6b8}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+h1{font-size:28px;line-height:1.15;margin:0 0 16px;text-wrap:balance}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:16px 0 6px}
+p{margin:0 0 10px}.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
+.note{background:var(--warn);color:var(--onwarn);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;padding:8px 14px;max-width:100%}
+input,select{background:var(--bg);width:100%;font-size:16px;color:var(--ink)}input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}button{touch-action:manipulation}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:var(--onacc);border-color:transparent;font-weight:650}
+.on{background:var(--fer);color:var(--onfer);border-color:transparent;font-weight:650}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.g{flex:1;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:14px;color:var(--mut)}
+.item{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);min-height:52px;padding:4px 0}
+.item:first-of-type{border-top:0}.item .g{flex:1;min-width:0;overflow-wrap:anywhere}
+.chk{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;padding:6px 0}
+.chk i{flex:none;width:26px;height:26px;border:2px solid var(--mut);border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:800}
+.chk[aria-pressed=true] i{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.chk[aria-pressed=true] .t{text-decoration:line-through;color:var(--mut)}
+.x{border:0;padding:8px;min-width:44px;color:var(--mut)}
+.who{font-size:13px;min-height:44px;padding:4px 10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{border:0;padding:4px 2px;font-size:13px;min-height:50px}nav b{display:block;font-size:19px;line-height:1.3}
+nav [aria-current]{color:var(--acc);font-weight:750;background:var(--bg)}
+.ring{display:block;width:min(300px,100%);margin:auto}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal span{font-size:13px;color:var(--mut)}
+.cal button{padding:0;aspect-ratio:1;min-height:0;border:2px solid transparent;position:relative;font-variant-numeric:tabular-nums}
+.cal .period{background:var(--per);color:var(--onper)}.cal .pred{border:2px dashed var(--per)}
+.cal .fert{background:var(--fer);color:var(--onfer)}.cal .peak{background:var(--acc);color:var(--onacc);font-weight:800}
+.cal .pos{border:2px dotted var(--acc)}.cal .sel{outline:3px solid var(--ink);outline-offset:1px}.cal .tod{text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.cal em{position:absolute;right:3px;top:0;font-style:normal;font-size:10px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:12px}.leg i{display:inline-block;width:14px;height:14px;border-radius:5px;vertical-align:-2px;margin-right:5px}
+</style>
+</head>
+<body><main id="m"></main><nav aria-label="Secciones"><div id="n"></div></nav>
+<script>
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),INST=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+const KEY='midia-v1',DN=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],ORD=[1,2,3,4,5,6,0];
+const num=s=>Math.round(Date.UTC(+s.slice(0,4),s.slice(5,7)-1,+s.slice(8,10))/864e5);
+const str=n=>new Date(n*864e5).toISOString().slice(0,10);
+const today=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const dow=n=>new Date(n*864e5).getUTCDay();
+const fmt=(n,o={day:'numeric',month:'long'})=>new Date(n*864e5).toLocaleDateString('es-MX',{...o,timeZone:'UTC'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const id=()=>Math.random().toString(36).slice(2,9);
+const T=(t,w='Yo')=>({id:id(),t,w});
+
+function base(){return{demo:false,pause:false,cyc:28,per:5,periods:[],log:{},meds:[],taken:{},done:{},low:{},
+ ex:[['Descanso','Descanso'],['Respiración y estiramiento','Piernas y glúteos'],['Yoga suave','Cardio'],['Meditación y diario','Brazos y espalda'],['Yoga suave','Abdomen y movilidad'],['Respiración y estiramiento','Cuerpo completo'],['Caminata','Baile o actividad libre']],
+ daily:[T('Tender camas'),T('Cocina limpia'),T('Una carga de ropa'),T('Sacar la basura','Pareja')],
+ zones:[[T('Planear menú de la semana','Los dos')],[T('Limpiar baños')],[T('Ordenar recámaras')],[T('Sala y comedor')],[T('Cocina a fondo')],[T('Pisos','Los dos')],[T('Ir al súper','Los dos')]],
+ monthly:[T('Limpiar refrigerador'),T('Ventanas','Pareja'),T('Ordenar un clóset')],menu:['','','','','','',''],shop:[]}}
+function demo(){const s=base(),t=today(),a=t-12;s.demo=true;s.periods=[a-85,a-57,a-28,a].map(n=>({s:str(n),e:str(n+4)}));
+ s.meds=[{id:id(),name:'Ácido fólico (ejemplo)',dose:'La que indique su médico',time:'09:00',mode:'daily',days:[],from:1,to:5,stock:6},
+ {id:id(),name:'Suplemento (ejemplo)',dose:'La que indique su médico',time:'14:00',mode:'week',days:[1,3,5],from:1,to:5,stock:20}];
+ s.menu=['Libre','Pollo con verduras','Sopa y quesadillas','Pescado al horno','Pasta','Tacos','Ensalada y carne'];s.shop=[{id:id(),t:'Espinacas',d:0},{id:id(),t:'Huevo',d:0}];return s}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+let tab='hoy',sel=today(),month=str(today()).slice(0,7),hday=dow(today()),editEx=false,msg='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg='No se pudo guardar en este teléfono.'}};
+
+/* ---------- Ciclo ---------- */
+function stats(){const st=S.periods.map(p=>num(p.s)).sort((a,b)=>a-b);
+ const l=st.slice(1).map((x,i)=>x-st[i]).filter(x=>x>=18&&x<=60).slice(-6);
+ const avg=l.length?Math.round(l.reduce((a,b)=>a+b)/l.length):S.cyc;
+ return{st,l,avg,min:l.length>1?Math.min(...l):avg,max:l.length>1?Math.max(...l):avg}}
+function lhIn(a,b){for(let n=a;n<b;n++)if(S.log[str(n)]?.lh==='pos')return n;return null}
+// Ovulación estimada: 14 días antes del siguiente periodo, o un día después del primer LH positivo.
+function cyc(n){const q=stats(),t=today();let i=-1;q.st.forEach((x,j)=>{if(x<=n)i=j});if(i<0)return null;
+ const a=q.st[i],nx=q.st[i+1];
+ if(nx!=null){const lh=lhIn(a,nx),ov=lh!=null?lh+1:nx-14;return{a,nx,ov,lh,day:n-a+1,lo:ov,hi:ov,real:true}}
+ const lh=lhIn(a,Math.max(t,a)+1),ov=lh!=null?lh+1:a+q.avg-14;let end=ov+14;
+ if(n<end||n<=t)return{a,nx:end,ov,lh,day:n-a+1,lo:lh!=null?ov:a+q.min-14,hi:lh!=null?ov:a+q.max-14,real:true,late:Math.max(0,n-end)};
+ let s=Math.max(end,t+1);if(n<s)return{a,nx:s,ov,lh,day:n-a+1,lo:ov,hi:ov,real:true,late:n-end};
+ while(n>=s+q.avg)s+=q.avg;
+ return{a:s,nx:s+q.avg,ov:s+q.avg-14,lh:null,day:n-s+1,lo:s+q.min-14,hi:s+q.max-14,real:false}}
+function kind(n){const c=cyc(n);if(!c)return'';
+ const p=S.periods.find(p=>num(p.s)===c.a);
+ if(c.real&&p){const e=p.e?num(p.e):c.a+S.per-1;if(n<=e)return p.e||n<=today()?'period':S.pause?'':'pred'}
+ if(S.pause)return'';
+ if(!c.real&&c.day<=S.per)return'pred';
+ if(n>=c.ov-2&&n<=c.ov)return'peak';if(n>=c.ov-5&&n<=c.ov)return'fert';
+ if(n>=c.lo-5&&n<=c.hi)return'pos';return''}
+const KN={period:'Periodo',pred:'Periodo estimado',peak:'Días más fértiles',fert:'Días fértiles',pos:'Posiblemente fértil','':''};
+function status(){const t=today(),c=cyc(t),k=kind(t);
+ if(S.pause)return['Predicciones en pausa','Puedes reactivarlas en Ajustes.'];
+ if(!c)return['Registra tu último periodo','Con esa fecha calculo tus días fértiles.'];
+ if(c.late>0)return[`Retraso de ${c.late} ${c.late==1?'día':'días'}`,'Ya pueden hacer una prueba de embarazo. Un retraso también puede tener otras causas; si continúa, consulten a su médico.'];
+ if(k==='period')return['Estás en tu periodo',`Tus próximos días fértiles serían del ${fmt(c.ov-5)} al ${fmt(c.ov)}.`];
+ if(k==='peak')return['Hoy es uno de sus mejores días',(c.lh!=null?'Según tu prueba LH positiva, la ovulación sería alrededor del ':'La ovulación se estima alrededor del ')+fmt(c.ov)+'. Es buen momento para tener relaciones.'];
+ if(k==='fert')return['Empezó tu ventana fértil',`Tener relaciones cada 1 o 2 días aumenta las probabilidades. Los mejores días: ${fmt(c.ov-2)} al ${fmt(c.ov)}.`];
+ if(t<c.ov)return[`Faltan ${c.ov-5-t} ${c.ov-5-t==1?'día':'días'} para tu ventana fértil`,`Sería del ${fmt(c.ov-5)} al ${fmt(c.ov)}.`];
+ if(k==='pos')return['Hoy todavía podrías ser fértil','Tus ciclos varían un poco, así que la ovulación pudo retrasarse. Una prueba LH ayuda a confirmarlo.'];
+ return['Ya pasó la ventana fértil estimada',`Tu próximo periodo se espera alrededor del ${fmt(c.nx)}. Una prueba de embarazo es más confiable a partir de ese día.`]}
+function ring(){const t=today(),c=cyc(t);if(!c||S.pause)return'';const L=Math.max(c.nx-c.a,c.day);let o='';
+ for(let i=0;i<L;i++){const n=c.a+i,k=kind(n),g=i/L*2*Math.PI-Math.PI/2,x=150+118*Math.cos(g),y=150+118*Math.sin(g),
+ r=n===t?13:k==='peak'?10:8,f={period:'var(--per)',pred:'var(--per)',peak:'var(--acc)',fert:'var(--fer)'}[k]||'var(--line)';
+ o+=`<circle cx="${x}" cy="${y}" r="${Math.min(r,n===t?13:350/L)}" fill="${f}" ${n===t?'stroke="var(--ink)" stroke-width="3"':''}/>`}
+ return`<svg class="ring" viewBox="0 0 300 300" role="img" aria-label="Día ${c.day} del ciclo">${o}<text x="150" y="132" text-anchor="middle" font-size="16" fill="var(--mut)">Día del ciclo</text><text x="150" y="184" text-anchor="middle" font-size="56" font-weight="750" fill="var(--ink)">${c.day}</text></svg>`}
+
+/* ---------- Medicamentos ---------- */
+function medOn(m,n){if(m.mode==='daily')return true;if(m.mode==='week')return m.days.includes(dow(n));
+ if(S.pause)return false;const c=cyc(n);return!!c&&c.day>=m.from&&c.day<=m.to}
+const medRule=m=>m.mode==='daily'?'Todos los días':m.mode==='week'?ORD.filter(d=>m.days.includes(d)).map(d=>DN[d].slice(0,3)).join(', '):`Días ${m.from} a ${m.to} del ciclo`;
+
+/* ---------- Vistas ---------- */
+const chk=(a,k,on,t,sub='')=>`<button class="chk" data-a="${a}" data-k="${k}" aria-pressed="${!!on}"><i>${on?'✓':''}</i><span><span class="t">${esc(t)}</span>${sub?`<br><span class="mut">${esc(sub)}</span>`:''}</span></button>`;
+const isDone=(k,d=str(today()))=>S.done[d]?.[k];
+function vHoy(){const t=today(),d=str(t),s=status(),k=kind(t),ms=S.meds.filter(m=>medOn(m,t)).sort((a,b)=>a.time.localeCompare(b.time)),low=S.low[d],e=S.ex[dow(t)],h=[...S.daily,...S.zones[dow(t)]];
+ const few=S.meds.filter(m=>m.stock!==''&&m.stock<=7),hold=S.pause&&S.meds.some(m=>m.mode==='cycle');
+ return`<h1>${fmt(t,{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}</h1>
+ <section class="card">${ring()}<h2 style="font-size:22px;margin-top:12px">${s[0]}</h2><p>${s[1]}</p>
+ ${!S.pause&&['peak','fert','pos'].includes(k)?`<div class="row"><button data-a="rel" class="${S.log[d]?.rel?'on':''}" aria-pressed="${!!S.log[d]?.rel}">${S.log[d]?.rel?'✓ Registrado':'Tuvimos relaciones'}</button><button data-a="share">Avisar a mi pareja</button></div>`:''}</section>
+ ${few.map(m=>`<div class="note">Quedan ${m.stock} tomas de ${esc(m.name)}.</div>`).join('')}
+ ${hold?'<div class="note">Los medicamentos por día del ciclo están en pausa. Confirma con tu médico si debes seguir tomándolos.</div>':''}
+ <section class="card"><h2>Medicamentos y suplementos</h2>${ms.map(m=>chk('take',m.id,S.taken[d]?.[m.id],m.time+' · '+m.name,m.dose)).join('')||'<p class="mut">Nada para hoy. Puedes agregarlos en Ajustes.</p>'}</section>
+ <section class="card"><h2>Mi bienestar</h2>${chk('done','am',isDone('am'),low?'Respiración suave, 5 min':e[0],'Mañana')}${chk('done','pm',isDone('pm'),low?'Estiramiento ligero o descanso':e[1],'Noche')}
+ <button data-a="low" class="${low?'on':''}" aria-pressed="${!!low}">Hoy tengo poca energía</button></section>
+ <section class="card"><h2>La casa</h2>${h.map(x=>chk('done',x.id,isDone(x.id),x.t,x.w)).join('')}${S.menu[dow(t)]?`<p style="margin-top:10px"><b>Menú:</b> ${esc(S.menu[dow(t)])}</p>`:''}</section>`}
+function vCiclo(){const [y,mo]=month.split('-').map(Number),f=num(month+'-01'),len=new Date(Date.UTC(y,mo,0)).getUTCDate(),q=stats(),t=today();
+ let c='';for(let i=0;i<(dow(f)+6)%7;i++)c+='<i></i>';
+ for(let n=f;n<f+len;n++){const k=kind(n),l=S.log[str(n)];c+=`<button class="${k} ${n===sel?'sel':''} ${n===t?'tod':''}" data-a="day" data-k="${n}" aria-label="${fmt(n)}${k?', '+KN[k]:''}">${n-f+1}${l?.rel?'<em>♥︎</em>':''}</button>`}
+ const L=S.log[str(sel)]||{},fut=sel>t,cs=cyc(sel);
+ const sy=['Cólicos','Dolor de cabeza','Cansancio','Sensibilidad','Moco tipo clara de huevo'],md=['Bien','Tranquila','Sensible','Irritable'],fl=['Ligero','Medio','Abundante'];
+ const bt=(g,v)=>{const on=g==='sy'?L.sy?.includes(v):L[g]===v;return`<button data-a="log" data-g="${g}" data-k="${v}" class="${on?'on':''}" aria-pressed="${!!on}">${{pos:'Positiva',neg:'Negativa'}[v]||v}</button>`};
+ return`<h1>Mi ciclo</h1><section class="card"><div class="row"><button data-a="mon" data-k="-1" aria-label="Mes anterior">‹</button><h2 class="g" style="text-align:center;margin:0">${fmt(f,{month:'long',year:'numeric'})}</h2><button data-a="mon" data-k="1" aria-label="Mes siguiente">›</button></div>
+ <div class="cal" style="margin-top:10px">${['L','M','M','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}${c}</div>
+ <div class="leg"><span><i style="background:var(--acc)"></i>Más fértiles</span><span><i style="background:var(--fer)"></i>Fértiles</span>${q.min!==q.max?'<span><i style="border:2px dotted var(--acc)"></i>Posibles</span>':''}<span><i style="background:var(--per)"></i>Periodo</span><span><i style="border:2px dashed var(--per)"></i>Periodo estimado</span><span>♥︎ Relaciones</span></div></section>
+ <section class="card"><h2>${fmt(sel,{weekday:'long',day:'numeric',month:'long'})}</h2><p class="mut">${[cs&&!S.pause?'Día '+cs.day+' del ciclo':'',KN[kind(sel)]].filter(Boolean).join(' · ')}</p>
+ ${fut?'<p>Podrás registrar este día cuando llegue.</p>':`<div class="row"><button data-a="pstart">Empezó mi periodo</button><button data-a="pend">Terminó mi periodo</button></div>
+ <h3>Relaciones</h3><div class="row"><button data-a="log" data-g="rel" data-k="1" class="${L.rel?'on':''}" aria-pressed="${!!L.rel}">♥︎ Tuvimos relaciones</button></div>
+ <h3>Prueba de ovulación (LH)</h3><div class="row">${bt('lh','pos')}${bt('lh','neg')}</div><p class="mut" style="margin-top:8px">El primer resultado positivo ajusta la fecha de ovulación de este ciclo.</p>
+ <h3><label for="temp" style="color:inherit;font-size:15px">Temperatura al despertar (°C)</label></h3><input id="temp" data-c="temp" type="number" inputmode="decimal" step="0.01" min="34" max="42" value="${esc(L.temp)}">
+ <h3>Flujo</h3><div class="row">${fl.map(v=>bt('fl',v)).join('')}</div><h3>Ánimo</h3><div class="row">${md.map(v=>bt('md',v)).join('')}</div><h3>Síntomas</h3><div class="row">${sy.map(v=>bt('sy',v)).join('')}</div>`}</section>
+ <section class="card"><h2>Mis periodos</h2><p class="mut">${q.l.length?`Ciclo promedio: ${q.avg} días (de ${q.min} a ${q.max}).`:`Aún uso un ciclo de ${S.cyc} días. Se ajustará con tus registros.`}</p>${[...S.periods].sort((a,b)=>b.s.localeCompare(a.s)).map(p=>`<div class="item"><span class="g">${fmt(num(p.s))}${p.e?' al '+fmt(num(p.e)):''}</span><button class="x" data-a="pdel" data-k="${p.s}" aria-label="Borrar periodo del ${fmt(num(p.s))}">✕</button></div>`).join('')}</section>
+ <section class="card"><h2>Para tomar en cuenta</h2><p>Las fechas son estimaciones: la ovulación puede moverse por estrés, enfermedad o ciclos irregulares. Las pruebas LH ayudan a ubicarla mejor.</p><p>Antes de buscar embarazo, conviene revisar con su médico el ácido fólico y todos los medicamentos actuales.</p><p style="margin:0">Suele recomendarse consulta después de 12 meses de intentarlo, o de 6 meses si ella tiene 35 años o más. Si los ciclos son muy irregulares, conviene ir antes.</p></section>`}
+function vEx(){return`<h1>Mi semana de bienestar</h1><div class="row" style="margin-bottom:14px"><button data-a="editex" class="${editEx?'pri':''}">${editEx?'Listo':'Editar rutina'}</button></div>
+ ${ORD.map(d=>`<section class="card"><h2>${DN[d]}${d===dow(today())?' · hoy':''}</h2>${editEx?`<div class="two"><label>Mañana<input data-c="ex" data-k="${d}" data-g="0" value="${esc(S.ex[d][0])}"></label><label>Noche<input data-c="ex" data-k="${d}" data-g="1" value="${esc(S.ex[d][1])}"></label></div>`:`<div class="two"><div><span class="mut">Mañana</span><br>${esc(S.ex[d][0])}</div><div><span class="mut">Noche</span><br>${esc(S.ex[d][1])}</div></div>`}</section>`).join('')}`}
+const listEd=(g,a)=>a.map(x=>`<div class="item"><span class="g">${esc(x.t)}</span><button class="who" data-a="who" data-g="${g}" data-k="${x.id}" aria-label="Cambiar responsable de ${esc(x.t)}: ${x.w}">${x.w}</button><button class="x" data-a="del" data-g="${g}" data-k="${x.id}" aria-label="Borrar ${esc(x.t)}">✕</button></div>`).join('')+`<form class="row" data-f="${g}" style="margin-top:8px"><input class="g" name="t" required maxlength="80" aria-label="Nueva actividad" placeholder="Nueva actividad"><button>Agregar</button></form>`;
+function vCasa(){const mk=str(today()).slice(0,7);return`<h1>Mi casa</h1>
+ <section class="card"><h2>Todos los días</h2>${listEd('daily',S.daily)}</section>
+ <section class="card"><h2>Por día de la semana</h2><select data-c="hday" aria-label="Día">${ORD.map(d=>`<option value="${d}" ${d===hday?'selected':''}>${DN[d]}</option>`).join('')}</select><div style="height:8px"></div>${listEd('zones',S.zones[hday])}<label style="margin-top:12px">Menú del ${DN[hday].toLowerCase()}<input data-c="menu" value="${esc(S.menu[hday])}"></label></section>
+ <section class="card"><h2>Una vez al mes</h2>${S.monthly.map(x=>`<div class="item"><span class="g">${chk('mdone',x.id,isDone(x.id,mk),x.t,x.w)}</span><button class="x" data-a="del" data-g="monthly" data-k="${x.id}" aria-label="Borrar ${esc(x.t)}">✕</button></div>`).join('')}<form class="row" data-f="monthly"><input class="g" name="t" required maxlength="80" aria-label="Nueva actividad mensual" placeholder="Nueva actividad"><button>Agregar</button></form></section>
+ <section class="card"><h2>Lista del súper</h2>${S.shop.map(x=>`<div class="item"><span class="g">${chk('shop',x.id,x.d,x.t)}</span><button class="x" data-a="del" data-g="shop" data-k="${x.id}" aria-label="Borrar ${esc(x.t)}">✕</button></div>`).join('')}<form class="row" data-f="shop"><input class="g" name="t" required maxlength="80" aria-label="Producto" placeholder="Producto"><button>Agregar</button></form></section>`}
+function vAj(){return`<h1>Ajustes</h1><section class="card"><h2>Medicamentos y suplementos</h2>${S.meds.map(m=>`<div class="item"><span class="g"><b>${esc(m.name)}</b><br><span class="mut">${esc(m.time)} · ${medRule(m)}${m.stock!==''?' · quedan '+m.stock:''}</span></span>${m.stock!==''?`<button class="who" data-a="refill" data-k="${m.id}">+30</button>`:''}<button class="x" data-a="del" data-g="meds" data-k="${m.id}" aria-label="Borrar ${esc(m.name)}">✕</button></div>`).join('')}
+ <form data-f="med"><h3>Agregar</h3><label>Nombre<input name="name" required maxlength="60"></label><label>Dosis indicada por su médico<input name="dose" maxlength="60"></label><div class="two"><label>Hora<input type="time" name="time" value="09:00" required></label><label>Tomas que quedan (opcional)<input type="number" name="stock" min="0"></label></div>
+ <label>Frecuencia<select name="mode" data-c="mode"><option value="daily">Todos los días</option><option value="week">Ciertos días de la semana</option><option value="cycle">Ciertos días del ciclo</option></select></label>
+ <div id="mw" hidden class="row" style="margin-top:8px">${ORD.map(d=>`<label class="row" style="min-height:44px;gap:4px"><input type="checkbox" name="d" value="${d}" style="width:20px;min-height:20px">${DN[d].slice(0,3)}</label>`).join('')}</div>
+ <div id="mc" hidden class="two"><label>Del día<input type="number" name="from" min="1" max="60" value="1"></label><label>Al día<input type="number" name="to" min="1" max="60" value="5"></label></div><button class="pri" style="margin-top:12px">Guardar</button></form></section>
+ <section class="card"><h2>Recordatorios en el calendario</h2><p>Descarga un archivo y ábrelo en el celular para añadir las alarmas de medicamentos y los días fértiles de los próximos 60 días.</p><label class="row" style="color:inherit;margin-bottom:10px"><input id="disc" type="checkbox" checked style="width:22px;min-height:22px"><span class="g">Usar títulos discretos</span></label><button class="pri" data-a="ics">Descargar recordatorios</button></section>
+ <section class="card"><h2>Mi ciclo</h2><div class="two"><label>Ciclo habitual (días)<input data-c="cyc" type="number" min="18" max="60" value="${S.cyc}"></label><label>Periodo (días)<input data-c="per" type="number" min="1" max="12" value="${S.per}"></label></div><button data-a="pause" class="${S.pause?'on':''}" aria-pressed="${S.pause}" style="margin-top:12px">${S.pause?'Reactivar predicciones':'Pausar predicciones'}</button><p class="mut" style="margin:8px 0 0">Útil si hay embarazo o si quieres descansar del seguimiento.</p></section>
+ <section class="card"><h2>Mis datos</h2><p>Todo se guarda solo en este dispositivo. El respaldo contiene información íntima: guárdalo en un lugar privado.</p><div class="row"><button data-a="backup">Descargar respaldo</button><button data-a="restore">Restaurar respaldo</button><button data-a="reset">Borrar todo</button></div><input type="file" id="file" data-c="file" accept=".json,application/json" hidden></section>`}
+function vStart(){return`<h1>Hola. Vamos a preparar tu día</h1>${IOS&&!INST?'<div class="note"><b>Primero instala la app.</b> En Safari toca Compartir, luego «Agregar a inicio», y ábrela desde el nuevo ícono. Lo que registres aquí en Safari no pasará a la app instalada.</div>':''}<section class="card"><form data-f="start"><label>¿Cuándo empezó tu último periodo?<input type="date" name="s" required max="${str(today())}"></label><div class="two" style="margin-top:10px"><label>Ciclo habitual (días)<input type="number" name="cyc" min="18" max="60" value="28" required></label><label>Duración del periodo<input type="number" name="per" min="1" max="12" value="5" required></label></div><button class="pri" style="margin-top:14px;width:100%">Empezar</button></form></section><button data-a="demo" style="width:100%">Ver con datos de ejemplo</button><p class="mut" style="margin-top:14px">Tus datos se guardan solo en este dispositivo.</p>`}
+function render(){const m=document.getElementById('m'),n=document.getElementById('n');
+ if(!S){m.innerHTML=vStart();n.parentNode.hidden=true;return}n.parentNode.hidden=false;
+ m.innerHTML=(S.demo?'<div class="note row"><span class="g">Estás viendo datos de ejemplo.</span><button data-a="own">Usar mis datos</button></div>':'')+(msg?`<div class="note" role="status">${esc(msg)}</div>`:'')+{hoy:vHoy,ciclo:vCiclo,ex:vEx,casa:vCasa,aj:vAj}[tab]();
+ n.innerHTML=[['hoy','☀︎','Hoy'],['ciclo','◐','Ciclo'],['ex','♡','Bienestar'],['casa','⌂','Casa'],['aj','⚙︎','Ajustes']].map(x=>`<button data-a="tab" data-k="${x[0]}" ${tab===x[0]?'aria-current="page"':''}><b aria-hidden="true">${x[1]}</b>${x[2]}</button>`).join('')}
+
+/* ---------- Archivos ---------- */
+async function dl(name,type,txt){
+ // En iPhone, la app instalada entrega archivos mediante el menú Compartir.
+ if(IOS){const f=new File([txt],name,{type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return true}catch(e){if(e.name==='AbortError')return false}}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return true}
+function ics(disc){const t=today(),D=n=>str(n).replace(/-/g,''),x=s=>String(s).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\r?\n/g,' '),o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mi dia//ES','CALSCALE:GREGORIAN'];
+ const st=new Date().toISOString().replace(/[-:]|\.\d+/g,''),ev=(u,n,h,ti,r)=>o.push('BEGIN:VEVENT','UID:'+u+'@midia','DTSTAMP:'+st,`DTSTART:${D(n)}T${h.replace(':','')}00`,'DURATION:PT10M',...(r?['RRULE:'+r]:[]),'SUMMARY:'+x(ti),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+x(ti),'TRIGGER:PT0M','END:VALARM','END:VEVENT');
+ const W=['SU','MO','TU','WE','TH','FR','SA'];
+ for(const m of S.meds){const ti=disc?'Recordatorio personal':'Tomar '+m.name;
+  if(m.mode==='daily')ev(m.id,t,m.time,ti,'FREQ=DAILY');
+  else if(m.mode==='week'){let n=t;while(!m.days.includes(dow(n)))n++;ev(m.id,n,m.time,ti,'FREQ=WEEKLY;BYDAY='+m.days.map(d=>W[d]).join(','))}
+  else for(let n=t;n<t+60;n++)if(medOn(m,n))ev(m.id+D(n),n,m.time,ti)}
+ for(let n=t;n<t+60;n++){const k=kind(n);if(k==='peak'||k==='fert')ev('f'+D(n),n,'20:00',disc?'Tiempo para nosotros':KN[k])}
+ return o.concat('END:VCALENDAR').join('\r\n')+'\r\n'}
+
+/* ---------- Eventos ---------- */
+const lists=g=>g==='zones'?S.zones[hday]:S[g];
+const tog=(o,d,k)=>{o[d]=o[d]||{};o[d][k]?delete o[d][k]:o[d][k]=1;return!!o[d][k]};
+const A={tab(k){tab=k;scrollTo(0,0)},demo(){S=demo()},own(){if(confirm('Se borrarán los datos de ejemplo y lo que hayas probado. ¿Continuar?')){S=null;localStorage.removeItem(KEY);tab='hoy'}},
+ rel(){tog(S.log,str(today()),'rel')},
+ async share(){const text='Hoy es buen día para nosotros 💛';try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);msg='Mensaje copiado. Pégalo en tu chat.'}}catch(e){if(e.name!=='AbortError')msg='No se pudo compartir. Mensaje: '+text}},
+ take(k){const on=tog(S.taken,str(today()),k),m=S.meds.find(m=>m.id===k);if(m.stock!=='')m.stock=Math.max(0,m.stock+(on?-1:1))},
+ done(k){tog(S.done,str(today()),k)},mdone(k){tog(S.done,str(today()).slice(0,7),k)},low(){const d=str(today());S.low[d]=!S.low[d]},
+ day(k){sel=+k},mon(k){const[y,m]=month.split('-').map(Number);month=new Date(Date.UTC(y,m-1+ +k,1)).toISOString().slice(0,7);const f=num(month+'-01');sel=str(today()).startsWith(month)?today():f},
+ log(k,g){const d=str(sel),L=S.log[d]=S.log[d]||{};if(g==='sy'){L.sy=L.sy||[];L.sy=L.sy.includes(k)?L.sy.filter(x=>x!==k):[...L.sy,k]}else L[g]=L[g]==k?undefined:g==='rel'?1:k},
+ pstart(){const p=S.periods.find(p=>Math.abs(num(p.s)-sel)<=10);if(p){p.s=str(sel);if(p.e&&p.e<p.s)p.e=null;msg='Actualicé la fecha de inicio de ese periodo.'}else{S.periods.push({s:str(sel),e:null});msg='Periodo registrado. Ya recalculé tus fechas.'}},
+ pend(){const p=S.periods.filter(p=>num(p.s)<=sel&&sel-num(p.s)<15).sort((a,b)=>b.s.localeCompare(a.s))[0];if(p){p.e=str(sel);msg='Fin del periodo registrado.'}else msg='Primero registra el día en que empezó.'},
+ pdel(k){if(confirm('¿Borrar este periodo?'))S.periods=S.periods.filter(p=>p.s!==k)},editex(){editEx=!editEx},
+ who(k,g){const w=['Yo','Pareja','Los dos','Familia'],x=lists(g).find(x=>x.id===k);x.w=w[(w.indexOf(x.w)+1)%w.length]},
+ del(k,g){if(g==='meds'&&!confirm('¿Borrar este medicamento?'))return;const a=lists(g);a.splice(a.findIndex(x=>x.id===k),1)},
+ shop(k){const x=S.shop.find(x=>x.id===k);x.d=x.d?0:1},refill(k){S.meds.find(m=>m.id===k).stock+=30},pause(){S.pause=!S.pause},
+ async ics(){const ok=await dl('recordatorios.ics','text/calendar',ics(document.getElementById('disc').checked));if(ok)msg='Archivo creado. Si después cambian tus fechas, borra los recordatorios anteriores y descarga uno nuevo.'},
+ async backup(){await dl('respaldo-mi-dia.json','application/json',JSON.stringify(S))},restore(){document.getElementById('file').click();return 1},
+ reset(){if(confirm('Se borrará todo de este dispositivo y no se puede deshacer. ¿Continuar?')){S=null;localStorage.removeItem(KEY);tab='hoy'}}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;msg='';const r=await A[b.dataset.a](b.dataset.k,b.dataset.g);if(r===1)return;if(S)save();render();if(msg)scrollTo(0,0)});
+document.addEventListener('change',async e=>{const x=e.target,c=x.dataset.c;if(!c)return;const v=x.value;
+ if(c==='mode'){mw.hidden=v!=='week';mc.hidden=v!=='cycle';return}
+ if(c==='hday'){hday=+v;return render()}
+ if(c==='ex')S.ex[x.dataset.k][x.dataset.g]=v;if(c==='menu')S.menu[hday]=v;
+ if(c==='temp')(S.log[str(sel)]=S.log[str(sel)]||{}).temp=v;
+ if(c==='cyc'||c==='per'){if(!x.checkValidity()||!v)return x.reportValidity();S[c]=+v}
+ if(c==='file'){try{const j=JSON.parse(await x.files[0].text());if(!Array.isArray(j.periods)||!Array.isArray(j.meds)||!j.log||!Array.isArray(j.zones))throw 0;if(confirm('El respaldo reemplazará los datos actuales. ¿Continuar?')){S=j;msg='Respaldo restaurado.'}}catch(_){msg='Ese archivo no es un respaldo válido.'}save();return render()}
+ save()});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,g=f.dataset.f,d=new FormData(f);msg='';
+ if(g==='start'){S=base();S.cyc=+d.get('cyc');S.per=+d.get('per');S.periods=[{s:d.get('s'),e:null}]}
+ else if(g==='med'){const days=d.getAll('d').map(Number),mode=d.get('mode'),from=+d.get('from'),to=+d.get('to');
+  if(mode==='week'&&!days.length)return alert('Elige al menos un día.');if(mode==='cycle'&&(!from||to<from))return alert('Revisa los días del ciclo.');
+  S.meds.push({id:id(),name:d.get('name').trim(),dose:d.get('dose').trim(),time:d.get('time'),mode,days,from,to,stock:d.get('stock')===''?'':+d.get('stock')})}
+ else{const t=d.get('t').trim();if(!t)return;lists(g).push(g==='shop'?{id:id(),t,d:0}:T(t))}
+ save();render()});
+let last=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==last){last=sel=today();month=str(last).slice(0,7);hday=dow(last);render()}});
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(INST)navigator.storage?.persist?.().catch(()=>{});
+</script></body></html>
