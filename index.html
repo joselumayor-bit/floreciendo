@@ -84,7 +84,7 @@ const PAL=['#3f9b8f','#b86fd0','#8a8f2a','#e07fa0','#4a5fb5','#a0522d','#6f7f8c'
 function syncCats(){for(const k in CAT)if(k.startsWith('x_')){delete CAT[k];delete COL[k]}for(const c of S?.cats||[]){CAT[c.id]=esc(c.name);COL[c.id]=c.color}}
 function addCat(name,color){name=name.trim();const low=name.toLowerCase(),b=Object.keys(CAT).find(k=>!k.startsWith('x_')&&CAT[k].toLowerCase()===low)||S.cats.find(c=>c.name.toLowerCase()===low)?.id;if(b)return b;
  const c={id:'x_'+id(),name,color:PAL.includes(color)?color:PAL.find(p=>!S.cats.some(c=>c.color===p))||PAL[S.cats.length%PAL.length]};S.cats.push(c);syncCats();return c.id}
-const VER='8',COL={bien:'#7fae6f',mov:'#d9743a',trabajo:'#5b7fc0',tarea:'#5f6b66',casa:'#94795a',social:'#c2487a',familia:'#e0a92e',mar:'#1f98ad',med:'#8a68bd'};
+const VER='9',COL={bien:'#7fae6f',mov:'#d9743a',trabajo:'#5b7fc0',tarea:'#5f6b66',casa:'#94795a',social:'#c2487a',familia:'#e0a92e',mar:'#1f98ad',med:'#8a68bd'};
 // Completa los datos guardados por versiones anteriores sin tocar lo ya registrado.
 function norm(s){if(!s)return s;if(!s.plan)s.plan=(s.ex||base().ex).map(e=>[{id:'am',h:'08:20',f:'08:50',t:e[0],c:'bien',m:1,e:1,alt:'Respiración suave, 5 min'},{id:'pm',h:'20:00',f:'20:40',t:e[1],c:'mov',m:1,e:1,alt:'Estiramiento ligero o descanso'}]);for(const m of s.meds)if(!m.times)m.times=[m.time];s.free=s.free||[];s.rec=s.rec||[];s.events=s.events||[];s.cats=s.cats||[];s.glu=s.glu||{l:[],every:2,h:'08:00',r:{},hide:0};s.work=s.work||{name:'',ideas:[],kinds:[...KINDS]};return s}
 let S=null;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
@@ -266,7 +266,7 @@ function vCasa(){const mk=str(today()).slice(0,7);return`${head("Mi casa")}
 let em=null;
 const tin=v=>`<div class="row tm"><input class="g" type="time" name="time" required aria-label="Hora de la toma" value="${esc(v)}"><button type="button" class="x" data-a="tdel" aria-label="Quitar este horario">✕</button></div>`;
 function vMed(){const E=S.meds.find(m=>m.id===em),md=E?.mode||'daily',adding=em==='new'||E||!S.meds.length;
- return`${head('Mi salud','Medicamentos, suplementos y control de azúcar')}
+ return`${head('Mi salud','Medicamentos, azúcar y actividad física')}
  ${S.meds.length?`<section class="card"><h2>Lo que tomas</h2>${S.meds.map(m=>`<div style="border-top:1px solid var(--line);padding:12px 0"><div class="row" style="flex-wrap:nowrap"><b class="g">${esc(m.name)}</b><button class="x" data-a="del" data-g="meds" data-k="${m.id}" aria-label="Borrar ${esc(m.name)}">✕</button></div>${m.dose?`${esc(m.dose)}<br>`:''}<span class="mut">${m.times.map(h12).join(', ')} · ${medRule(m)}${m.until?' · hasta el '+fmt(num(m.until)):''}${m.stock!==''?' · quedan '+m.stock:''}</span><div class="row" style="margin-top:8px"><button data-a="remind" data-k="${m.id}">Recordatorio</button><button data-a="medit" data-k="${m.id}">Editar</button>${m.stock!==''?`<button data-a="refill" data-k="${m.id}" aria-label="Sumar 30 tomas de ${esc(m.name)}">+30</button>`:''}</div></div>`).join('')}${adding?'':'<button class="pri" data-a="medit" data-k="new" style="width:100%;margin-top:6px">Agregar otro</button>'}</section>`:''}
  ${adding?`<section class="card" id="medf"><h2>${E?'Editar':'Agregar medicamento o suplemento'}</h2><form data-f="med"><label>Nombre<input name="name" required maxlength="60" value="${esc(E?.name)}"></label><label style="margin-top:10px">Dosis e indicaciones de su médico<input name="dose" maxlength="90" value="${esc(E?.dose)}"></label>
  <h3>¿A qué hora?</h3><div id="times" style="display:grid;gap:8px">${(E?.times||['09:00']).map(tin).join('')}</div><button type="button" data-a="tadd" style="margin-top:8px">Agregar otro horario</button>
@@ -277,6 +277,7 @@ function vMed(){const E=S.meds.find(m=>m.id===em),md=E?.mode||'daily',adding=em=
  <h3>Recordatorio</h3><label class="ck"><input type="checkbox" name="rem" ${P?.on?'':'checked'}>Crear alarma en el calendario al guardar</label><label class="ck"><input type="checkbox" name="hide" ${E?.hide?'checked':''}>Ocultar el nombre en la alarma</label>
  <div class="row" style="margin-top:12px"><button class="pri g">Guardar</button>${S.meds.length?'<button type="button" data-a="medit" data-k="">Cancelar</button>':''}</div></form></section>`:''}
  ${vGlu()}
+ ${vFis()}
  ${vAvisos()}
  <section class="card"><h2>${AV.url?'Otra opción: alarmas en el Calendario':'Cómo funcionan las alarmas'}</h2><p>Estas alarmas suenan desde el Calendario del iPhone, no desde esta app. Al guardar se abre el menú Compartir: elige Calendario y acepta los eventos.</p><p>Si no aparece Calendario, elige Guardar en Archivos y abre el archivo desde ahí, o envíatelo por correo.</p><p style="margin:0">Si cambias un horario o borras un medicamento, borra también la alarma anterior en el Calendario.</p></section>`}
 /* ---------- Azúcar ---------- */
@@ -313,6 +314,26 @@ function vGlu(){const l=gSort(),u=l[0],due=gDue(),t=today(),G=S.glu,n=u?t-num(u.
  <p class="mut" style="margin:10px 0 0">Comparte estos registros con tu médico, sobre todo si buscas embarazo. La app no sustituye su indicación.</p></section>`}
 const gHoy=()=>{const t=today(),h=gSort().filter(x=>x.d===str(t));if(h.length)return`<section class="card"><h2>Azúcar</h2><p style="margin:0">Ya la registraste hoy: <b>${h[0].v} mg/dL</b>, ${GW[h[0].w].toLowerCase()}.</p></section>`;
  return gDue()<=t?`<section class="card"><h2>Hoy toca medir tu azúcar</h2><p class="mut">La medición se pide ${gEvery()}.</p><button class="pri" data-a="gnew" style="width:100%">Registrar medición</button></section>`:''};
+
+/* ---------- Actividad física ----------
+   No guarda una lista aparte: lee y cambia las mismas actividades de la agenda. */
+let ej=null;
+const isFis=b=>b.c==='mov'||b.c==='bien'&&/yoga|hipopres|pilates|estiram|movilidad|camina|correr|ejercicio|nataci|bici/i.test(b.t);
+const ejKey=b=>[b.t,b.h,b.f,b.c,b.alt,b.pre?1:0].join('|');
+// Una actividad que se hace varios días a la misma hora aparece una sola vez.
+function ejList(){const g={};for(const d of ORD)for(const b of S.plan[d])if(isFis(b)){const k=ejKey(b);(g[k]=g[k]||{k,b,days:[]}).days.push(d)}
+ return[...Object.values(g),...S.events.filter(b=>isFis(b)&&num(b.date)>=today()).sort((a,b)=>(a.date+a.h).localeCompare(b.date+b.h)).map(b=>({k:'e:'+b.id,b,days:[]}))]}
+function ejRemove(E){if(E.b.date)S.events=S.events.filter(b=>b.id!==E.b.id);else S.plan=S.plan.map(p=>p.filter(b=>!(isFis(b)&&ejKey(b)===E.k)))}
+function vFis(){const l=ejList(),E=l.find(x=>x.k===ej),b=E?.b,t=today(),mon=t-(dow(t)+6)%7;let tot=0,ok=0;
+ for(let n=mon;n<mon+7;n++)for(const x of blocks(n))if(x.m&&isFis(x)){tot++;if(isDone(x.id,str(n)))ok++}
+ return`<section class="card" id="fis"><h2>Actividad física</h2>${tot?`<p class="mut">Esta semana: ${ok} de ${tot} ${tot===1?'sesión hecha':'sesiones hechas'}.</p>`:''}
+ ${l.map(x=>`<div class="item"><span class="g"><b>${esc(x.b.t)}</b><br><span class="mut">${x.b.date?fmt(num(x.b.date),{weekday:'short',day:'numeric',month:'short'}):x.days.length===7?'Todos los días':x.days.map(d=>DN[d].slice(0,3)).join(', ')} · ${h12(x.b.h)}${x.b.f?' a '+h12(x.b.f):''}${x.b.pre?' · con versión suave':''}</span></span><button class="pen" data-a="ejed" data-k="${esc(x.k)}" aria-label="Editar ${esc(x.b.t)}">${ic('<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>')}</button><button class="x" data-a="ejdel" data-k="${esc(x.k)}" aria-label="Quitar ${esc(x.b.t)}">✕</button></div>`).join('')||'<p class="mut">Aún no hay actividades. Agrega la primera.</p>'}
+ ${ej?`<form data-f="ej" id="ejf" style="margin-top:14px"><h3>${E?'Editar actividad física':'Nueva actividad física'}</h3><label>Actividad<input name="t" required maxlength="90" placeholder="Por ejemplo: caminata" value="${esc(b?.t)}"></label><label style="margin-top:10px">¿Cada cuándo?<select name="rep" data-c="ejrep"><option value="week" ${b?.date?'':'selected'}>Cada semana</option><option value="once" ${b?.date?'selected':''}>Solo un día</option></select></label>
+ <div id="ejw" class="row" style="margin-top:8px" ${b?.date?'hidden':''}>${ORD.map(d=>`<label class="ck" style="gap:5px"><input type="checkbox" name="d" value="${d}" ${E?.days.includes(d)?'checked':''}>${DN[d].slice(0,3)}</label>`).join('')}</div><label id="ejo" style="margin-top:10px" ${b?.date?'':'hidden'}>Fecha<input type="date" name="date" required value="${b?.date||str(t)}"></label>
+ <div class="two" style="margin-top:10px"><label>Empieza<input type="time" name="h" required value="${b?.h||'18:00'}"></label><label>Termina (opcional)<input type="time" name="f" value="${b?b.f||'':'19:00'}"></label></div>
+ <details style="margin-top:6px" ${b?.alt?'open':''}><summary style="min-height:44px;padding:10px 0">Versión suave</summary><label>¿Qué haría en un día de menos energía? (opcional)<input name="alt" maxlength="90" value="${esc(b?.alt)}"></label><label class="ck"><input type="checkbox" name="pre" ${b?.pre?'checked':''}>Usarla en el periodo y después de ovular</label></details>
+ <div class="row" style="margin-top:8px"><button class="pri g">Guardar</button><button type="button" data-a="ejed" data-k="">Cancelar</button></div></form>`:'<button class="pri" data-a="ejed" data-k="new" style="width:100%;margin-top:10px">Agregar actividad física</button>'}
+ <p class="mut" style="margin:10px 0 0">Los cambios también se ven en Hoy, Semana y Mes.</p></section>`}
 
 /* ---------- Trabajo ---------- */
 let wi=null,ws=null,wf='',wm=str(today()).slice(0,7),wday=today();
@@ -373,7 +394,7 @@ function ics(disc,ag,only){const t=today(),D=n=>str(n).replace(/-/g,''),x=s=>Str
 /* ---------- Eventos ---------- */
 const lists=g=>g==='zones'?S.zones[hday]:S[g];
 const tog=(o,d,k)=>{o[d]=o[d]||{};o[d][k]?delete o[d][k]:o[d][k]=1;return!!o[d][k]};
-const A={tab(k){tab=k;em=eb=gf=wi=ws=null;scrollTo(0,0)},demo(){S=norm(demo())},own(){if(confirm('Se borrarán los datos de ejemplo y lo que hayas probado. ¿Continuar?')){S=null;localStorage.removeItem(KEY);tab='hoy'}},
+const A={tab(k){tab=k;em=eb=gf=wi=ws=ej=null;scrollTo(0,0)},demo(){S=norm(demo())},own(){if(confirm('Se borrarán los datos de ejemplo y lo que hayas probado. ¿Continuar?')){S=null;localStorage.removeItem(KEY);tab='hoy'}},
  rel(){tog(S.log,str(today()),'rel')},
  async share(){const text='Hoy es buen día para nosotros 💛';try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);msg='Mensaje copiado. Pégalo en tu chat.'}}catch(e){if(e.name!=='AbortError')msg='No se pudo compartir. Mensaje: '+text}},
  take(k){const on=tog(S.taken,str(today()),k),m=S.meds.find(m=>m.id===k.split('@')[0]);if(m.stock!=='')m.stock=Math.max(0,m.stock+(on?-1:1))},
@@ -383,6 +404,7 @@ const A={tab(k){tab=k;em=eb=gf=wi=ws=null;scrollTo(0,0)},demo(){S=norm(demo())},
  pstart(){const p=S.periods.find(p=>Math.abs(num(p.s)-sel)<=10);if(p){p.s=str(sel);if(p.e&&p.e<p.s)p.e=null;msg='Actualicé la fecha de inicio de ese periodo.'}else{S.periods.push({s:str(sel),e:null});msg='Periodo registrado. Ya recalculé tus fechas.'}},
  pend(){const p=S.periods.filter(p=>num(p.s)<=sel&&sel-num(p.s)<15).sort((a,b)=>b.s.localeCompare(a.s))[0];if(p){p.e=str(sel);msg='Fin del periodo registrado.'}else msg='Primero registra el día en que empezó.'},
  pdel(k){if(confirm('¿Borrar este periodo?'))S.periods=S.periods.filter(p=>p.s!==k)},wd(k){wd=+k;eb=null},act(k){eb=k||null;ncat=null;if(eb)setTimeout(()=>document.getElementById('actf')?.scrollIntoView())},bdel(k){const ev=S.events.find(b=>b.id===k);if(confirm(ev?'¿Borrar esta actividad?':'Se borrará de todas las semanas. ¿Continuar?')){if(ev)S.events=S.events.filter(b=>b!==ev);else{const w=dow(ctx());S.plan[w]=S.plan[w].filter(b=>b.id!==k)}eb=null}},catdel(k){const n=[...S.plan.flat(),...S.events].filter(b=>b.c===k),c=S.cats.find(c=>c.id===k);if(confirm('¿Borrar la sección '+c.name+'?'+(n.length?' Sus actividades se conservan y pasan a Tiempo libre.':''))){n.forEach(b=>b.c='libre');S.cats=S.cats.filter(x=>x!==c)}},async avsync(){msg=await avSync()?'Avisos actualizados.':''},async avtest(){msg=await avSync(true)?'Bloquea el teléfono. La prueba debe llegar en 1 o 2 minutos.':''},async avoff(){if(confirm('¿Desactivar los avisos en este teléfono?'))msg=await avOff()?'Avisos desactivados.':'Avisos desactivados en este teléfono.'},addmed(){A.tab('med');A.medit('new')},
+ ejed(k){ej=k||null;if(ej)setTimeout(()=>document.getElementById('ejf')?.scrollIntoView({block:'center'}))},ejdel(k){const E=ejList().find(x=>x.k===k);if(E&&confirm('¿Quitar '+E.b.t+'?'+(E.b.date?'':' Se quitará de todas las semanas.'))){ejRemove(E);ej=null}},
  gform(k){gf=k||null},gnew(){A.tab('med');gf=1;setTimeout(()=>document.getElementById('glu')?.scrollIntoView())},gw(k){gw=k},gpt(k){const x=S.glu.l.find(x=>x.id===k),s=gState(x);document.getElementById('gpt').textContent=gWhen(x)+': '+x.v+' mg/dL'+(s?' · '+s:'')+(x.n?' · '+x.n:'');return 1},gdel(k){if(confirm('¿Borrar esta medición?'))S.glu.l=S.glu.l.filter(x=>x.id!==k)},
  async gics(){const ok=await dl('azucar.ics','text/calendar',ics(0,0,'glu'));if(ok)msg='Archivo de alarma listo. Ábrelo con Calendario y acepta el evento.'},
  wsch(k){ws=k||null;wi=null;if(ws)setTimeout(()=>document.getElementById('schf')?.scrollIntoView({block:'center'}))},wedit(k){wi=k||null;ws=null;if(wi)setTimeout(()=>document.getElementById('ideaf')?.scrollIntoView())},wfil(k){wf=k;ws=null},wday(k){wday=+k;eb=null},
@@ -400,6 +422,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
 document.addEventListener('change',async e=>{const x=e.target,c=x.dataset.c;if(!c)return;const v=x.value;
  if(c==='avf'||c==='ava'){P[c==='avf'?'fechas':'agenda']=x.checked?1:0;avSave();avSync();return}
  if(c==='ctype'){const y=v==='new',i=ncn.querySelector('input');ncn.hidden=!y;i.required=y;if(y)i.focus();return}
+ if(c==='ejrep'){ejw.hidden=v==='once';ejo.hidden=v!=='once';return}
  if(c==='ktype'){const y=v==='+',i=kn.querySelector('input');kn.hidden=!y;i.required=y;if(y)i.focus();return}
  if(c==='wname'){S.work.name=v.trim();document.querySelector('h1').textContent=S.work.name||'Mi trabajo'}
  if(c==='mode'){mw.hidden=v!=='week';mc.hidden=v!=='cycle';return}
@@ -421,6 +444,11 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,g=f.d
   if(old)S.meds[S.meds.indexOf(old)]=m;else S.meds.push(m);em=null;msg='Guardado. Ya aparece en Hoy.';save();render();scrollTo(0,0);if(d.get('rem'))remind(m).then(()=>{render();scrollTo(0,0)});return}
  else if(g==='glu'){const x={id:id(),v:+d.get('v'),w:d.get('w'),d:d.get('d'),h:d.get('h'),n:d.get('n').trim()};if(x.d+x.h>str(today())+now5())return alert('Esa hora todavía no llega.');S.glu.l.push(x);gf=null;gw=x.w;const s=gState(x);msg=`Guardado: ${x.v} mg/dL.`+(gAlert(x.v)?' '+gAlert(x.v):s?' '+s+'.':'')}
  else if(g==='gluset'){const R={};for(const k in GW){const lo=+d.get('lo_'+k),hi=+d.get('hi_'+k);if(lo&&hi&&lo>=hi)return alert(GW[k]+': el primer número debe ser menor que el segundo.');if(lo||hi)R[k]={lo,hi}}S.glu={...S.glu,every:+d.get('every'),h:d.get('h'),hide:d.get('hide')?1:0,r:R};msg='Ajustes de azúcar guardados. Si ya habías creado la alarma del Calendario, bórrala y créala de nuevo.'}
+ else if(g==='ej'){const E=ejList().find(x=>x.k===ej),once=d.get('rep')==='once',days=once?[dow(num(d.get('date')))]:d.getAll('d').map(Number),t=d.get('t').trim(),h=d.get('h'),f2=d.get('f'),alt=d.get('alt').trim(),pre=d.get('pre')?1:0;
+  if(!t)return;if(!days.length)return alert('Elige al menos un día.');if(f2&&f2<=h)return alert('La hora de término debe ser después del inicio.');if(pre&&!alt)return alert('Escribe también la versión suave.');
+  const was=ej!=='new'&&E&&!E.b.date?S.plan.map(p=>p.find(b=>isFis(b)&&ejKey(b)===E.k)):[],mk=o=>{const x={m:1,e:0,c:'mov',...o,id:o?.id||id(),t,h,f:f2,alt,pre};delete x.date;if(!isFis(x))x.c='mov';return x};
+  if(E)ejRemove(E);if(once)S.events.push({...mk(E?.b.date?E.b:{...E?.b,id:''}),date:d.get('date')});else for(const w of days)S.plan[w].push(mk(was[w]||{...E?.b,id:''}));
+  ej=null;msg='Actividad física guardada: '+t+'.';save();render();setTimeout(()=>document.getElementById('fis')?.scrollIntoView());return}
  else if(g==='idea'){const t=d.get('t').trim();let k=d.get('k');if(!t)return;if(k==='+'){k=d.get('kname').trim();if(!k)return;const y=S.work.kinds.find(x=>x.toLowerCase()===k.toLowerCase());if(y)k=y;else S.work.kinds.splice(-1,0,k)}
   const o=S.work.ideas.find(i=>i.id===wi),n=d.get('n').trim();if(o){const ev=evOf(o);if(ev&&ev.t===o.t)ev.t=t;Object.assign(o,{t,k,n});wi=null;msg='Idea actualizada.'}else{const i={id:id(),t,k,n};S.work.ideas.push(i);S.work.last=k;if(wf&&wf!==k)wf='';if(e.submitter?.name==='go'){save();A.wsch(i.id);return render()}msg='Idea guardada.'}save();render();scrollTo(0,0);return}
  else if(g==='sch'){const i=S.work.ideas.find(i=>i.id===ws),ev=evOf(i),date=d.get('date'),f2=d.get('f');if(f2&&f2<=d.get('h'))return alert('La hora de término debe ser después del inicio.');const o={alt:'',m:1,e:0,pre:0,...ev,id:ev?.id||id(),t:ev?.t||i.t,date,h:d.get('h'),f:f2,c:d.get('c')};S.events=[...S.events.filter(b=>b.id!==o.id),o];i.ev=o.id;ws=null;wday=num(date);wm=date.slice(0,7);msg='Agendada en '+CAT[o.c]+': '+fmt(num(date),{weekday:'long',day:'numeric',month:'long'})+', '+h12(o.h)+'. También la verás en Hoy, Semana y Mes.';save();render();scrollTo(0,0);return}
@@ -437,7 +465,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,g=f.d
  else{const t=d.get('t').trim();if(!t)return;lists(g).push(g==='shop'?{id:id(),t,d:0}:T(t))}
  save();render();if(msg)scrollTo(0,0)});
 let nv=false;
-async function refresh(user){try{const v=(await (await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v))throw 0;nv=+v>+VER;if(nv&&user){await fetch('./',{cache:'reload'});location.reload();return 1}if(user)msg='Ya tienes la versión más reciente.';else if(nv&&S&&!document.querySelector('[data-f=med],[data-f=blk],[data-f=glu],[data-f=idea],[data-f=sch]')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()}catch(e){if(user)msg='No se pudo revisar. Comprueba tu conexión a internet.'}}
+async function refresh(user){try{const v=(await (await fetch('version.txt',{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v))throw 0;nv=+v>+VER;if(nv&&user){await fetch('./',{cache:'reload'});location.reload();return 1}if(user)msg='Ya tienes la versión más reciente.';else if(nv&&S&&!document.querySelector('[data-f=med],[data-f=blk],[data-f=glu],[data-f=ej],[data-f=idea],[data-f=sch]')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))render()}catch(e){if(user)msg='No se pudo revisar. Comprueba tu conexión a internet.'}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();avSync()}});
 addEventListener('online',()=>avSync());
 let last=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==last){last=sel=today();month=str(last).slice(0,7);hday=wd=dow(last);md=wday=last;mm=wm=month;eb=null;render()}});
