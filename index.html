@@ -84,7 +84,7 @@ const PAL=['#3f9b8f','#b86fd0','#8a8f2a','#e07fa0','#4a5fb5','#a0522d','#6f7f8c'
 function syncCats(){for(const k in CAT)if(k.startsWith('x_')){delete CAT[k];delete COL[k]}for(const c of S?.cats||[]){CAT[c.id]=esc(c.name);COL[c.id]=c.color}}
 function addCat(name,color){name=name.trim();const low=name.toLowerCase(),b=Object.keys(CAT).find(k=>!k.startsWith('x_')&&CAT[k].toLowerCase()===low)||S.cats.find(c=>c.name.toLowerCase()===low)?.id;if(b)return b;
  const c={id:'x_'+id(),name,color:PAL.includes(color)?color:PAL.find(p=>!S.cats.some(c=>c.color===p))||PAL[S.cats.length%PAL.length]};S.cats.push(c);syncCats();return c.id}
-const VER='12',COL={bien:'#7fae6f',mov:'#d9743a',trabajo:'#5b7fc0',tarea:'#5f6b66',casa:'#94795a',social:'#c2487a',familia:'#e0a92e',mar:'#1f98ad',med:'#8a68bd'};
+const VER='13',COL={bien:'#7fae6f',mov:'#d9743a',trabajo:'#5b7fc0',tarea:'#5f6b66',casa:'#94795a',social:'#c2487a',familia:'#e0a92e',mar:'#1f98ad',med:'#8a68bd'};
 // Completa los datos guardados por versiones anteriores sin tocar lo ya registrado.
 function norm(s){if(!s)return s;if(!s.plan)s.plan=(s.ex||base().ex).map(e=>[{id:'am',h:'08:20',f:'08:50',t:e[0],c:'bien',m:1,e:1,alt:'Respiración suave, 5 min'},{id:'pm',h:'20:00',f:'20:40',t:e[1],c:'mov',m:1,e:1,alt:'Estiramiento ligero o descanso'}]);for(const m of s.meds)if(!m.times)m.times=[m.time];s.free=s.free||[];s.rec=s.rec||[];s.events=s.events||[];s.cats=s.cats||[];s.glu=s.glu||{l:[],every:2,h:'08:00',r:{},hide:0};s.work=s.work||{name:'',ideas:[],kinds:[...KINDS]};return s}
 let S=null;try{S=norm(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
@@ -469,7 +469,7 @@ async function refresh(user){try{const v=(await (await fetch('version.txt',{cach
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();avSync()}});
 addEventListener('online',()=>avSync());
 let last=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==last){last=sel=today();month=str(last).slice(0,7);hday=wd=dow(last);md=wday=last;mm=wm=month;eb=null;render()}});
-render();
+try{render()}catch(e){document.getElementById('m').innerHTML='<h1>No se pudo abrir tu jardín</h1><p>Tus datos siguen en este teléfono. No borres la app.</p><button id="otra">Intentar de nuevo</button> <button id="resp">Guardar respaldo</button><p class="mut">Detalle: '+esc(e.message)+'</p>';otra.onclick=()=>location.reload();resp.onclick=()=>dl('respaldo.json','application/json',localStorage.getItem(KEY)||'')}
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 refresh();avSync();
 if(INST)navigator.storage?.persist?.().catch(()=>{});
